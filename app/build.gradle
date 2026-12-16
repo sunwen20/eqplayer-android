@@ -1,0 +1,53 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.local.eqplayer'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.local.eqplayer"
+        minSdk 23
+        targetSdk 34
+        versionCode 3
+        versionName "1.2"
+    }
+
+    flavorDimensions "device"
+    productFlavors {
+        pad {
+            dimension "device"
+            applicationId "com.local.eqplayer.pad"
+            resValue "string", "app_name", "\u97f3\u6548\u64ad\u653e\u5668 Pad"
+            minSdk 24
+        }
+        car {
+            dimension "device"
+            applicationId "com.local.eqplayer.car"
+            resValue "string", "app_name", "\u97f3\u6548\u64ad\u653e\u5668 \u8f66\u673a"
+            minSdk 23
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
